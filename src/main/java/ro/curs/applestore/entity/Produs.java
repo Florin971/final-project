@@ -1,4 +1,4 @@
-package ro.curs.applestore.Entity;
+package ro.curs.applestore.entity;
 
 import jakarta.persistence.*;
 import jdk.jfr.Category;
@@ -7,7 +7,7 @@ import java.math.BigDecimal;
 
 @Entity
 @Table(name = "produse")
-public class Produse {
+public class Produs {
 
 
     @Id
@@ -30,8 +30,8 @@ public class Produse {
     @JoinColumn(name = "categorie_id", nullable = false)
     private Category category;
 
-    public Produse(String name, String description, BigDecimal price,
-                   Integer quantity, Category category) {
+    public Produs(String name, String description, BigDecimal price,
+                  Integer quantity, Category category) {
         this.name = name;
         this.description = description;
         this.price = price;

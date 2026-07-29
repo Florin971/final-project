@@ -1,4 +1,4 @@
-package ro.curs.applestore.Entity;
+package ro.curs.applestore.entity;
 
 import jakarta.persistence.*;
 

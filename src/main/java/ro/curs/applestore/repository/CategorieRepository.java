@@ -1,4 +1,4 @@
-package ro.curs.applestore.Repository;
+package ro.curs.applestore.repository;
 
 public class CategorieRepository {
 
