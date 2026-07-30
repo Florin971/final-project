@@ -1,7 +1,7 @@
 package ro.curs.applestore.entity;
 
 import jakarta.persistence.*;
-import jdk.jfr.Category;
+
 
 import java.math.BigDecimal;
 
@@ -28,15 +28,19 @@ public class Produs {
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "categorie_id", nullable = false)
-    private Category category;
+    private Categorie categorie;
+
+    public Produs() {
+
+    }
 
     public Produs(String name, String description, BigDecimal price,
-                  Integer quantity, Category category) {
+                  Integer quantity, Categorie categorie) {
         this.name = name;
         this.description = description;
         this.price = price;
         this.quantity = quantity;
-        this.category = category;
+        this.categorie = categorie;
     }
 
     public Long getId() {
@@ -79,12 +83,12 @@ public class Produs {
         this.quantity = quantity;
     }
 
-    public Category getCategory() {
-        return category;
+    public Categorie getCategorie() {
+        return categorie;
     }
 
-    public void setCategory(Category category) {
-        this.category = category;
+    public void setCategorie(Categorie categorie) {
+        this.categorie = categorie;
     }
 
     @Override
@@ -95,7 +99,7 @@ public class Produs {
                 ", description='" + description + '\'' +
                 ", price=" + price +
                 ", quantity=" + quantity +
-                ", category=" + category +
+                ", categorie=" + categorie +
                 '}';
     }
 }
