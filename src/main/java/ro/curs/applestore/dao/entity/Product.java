@@ -1,4 +1,4 @@
-package ro.curs.applestore.entity;
+package ro.curs.applestore.dao.entity;
 
 import jakarta.persistence.*;
 
@@ -6,8 +6,8 @@ import jakarta.persistence.*;
 import java.math.BigDecimal;
 
 @Entity
-@Table(name = "produse")
-public class Produs {
+@Table(name = "Products")
+public class Product {
 
 
     @Id
@@ -27,20 +27,20 @@ public class Produs {
     private Integer quantity;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "categorie_id", nullable = false)
-    private Categorie categorie;
+    @JoinColumn(name = "category_id", nullable = false)
+    private Category category;
 
-    public Produs() {
+    public Product() {
 
     }
 
-    public Produs(String name, String description, BigDecimal price,
-                  Integer quantity, Categorie categorie) {
+    public Product(String name, String description, BigDecimal price,
+                   Integer quantity, Category category) {
         this.name = name;
         this.description = description;
         this.price = price;
         this.quantity = quantity;
-        this.categorie = categorie;
+        this.category = category;
     }
 
     public Long getId() {
@@ -83,23 +83,23 @@ public class Produs {
         this.quantity = quantity;
     }
 
-    public Categorie getCategorie() {
-        return categorie;
+    public Category getCategory() {
+        return category;
     }
 
-    public void setCategorie(Categorie categorie) {
-        this.categorie = categorie;
+    public void setCategory(Category category) {
+        this.category = category;
     }
 
     @Override
     public String toString() {
-        return "Produse{" +
+        return "Products{" +
                 "id=" + id +
                 ", name='" + name + '\'' +
                 ", description='" + description + '\'' +
                 ", price=" + price +
                 ", quantity=" + quantity +
-                ", categorie=" + categorie +
+                ", category=" + category +
                 '}';
     }
 }
