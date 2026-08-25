@@ -14,10 +14,6 @@ public class Order {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "user_id", nullable = false)
-    private User user;
-
     @Column(nullable = false)
     private LocalDateTime orderDate = LocalDateTime.now();
 
@@ -27,6 +23,10 @@ public class Order {
 
     @Column(nullable = false, precision = 12, scale = 2)
     private BigDecimal total = BigDecimal.ZERO;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "user_id", nullable = false)
+    private User user;
 
     @OneToMany(mappedBy = "order",
             cascade = CascadeType.ALL,
@@ -38,8 +38,10 @@ public class Order {
 
     }
 
-    public Order(User user) {
-        this.user = user;
+    public Order(LocalDateTime orderDate, OrderStatus status, BigDecimal total) {
+        this.orderDate = orderDate;
+        this.status = status;
+        this.total = total;
     }
 
     public void addLine(OrderLine line) {
