@@ -4,6 +4,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import ro.curs.applestore.dao.ProductRepository;
 import ro.curs.applestore.dao.entity.Product;
+import ro.curs.applestore.exception.InsufficientStockException;
 import ro.curs.applestore.exception.ResourceNotFoundException;
 
 import java.math.BigDecimal;
@@ -59,7 +60,15 @@ public class ProductService {
     public void delete(Long id) {
         repository.delete((Product) findById(id));
     }
-    public void loweringStock(){
-        
+    public void loweringStock(long productId, int quantity) {
+            Product product = (Product) findById(productId);
+            if(quantity <= 0){
+                throw new IllegalArgumentException("Quantity must be greater than 0");
+            }
+        if(product.getQuantity() < quantity){
+            throw new InsufficientStockException(product.getName(), quantity, product.getQuantity());
+        }
+        product.setQuantity(product.getQuantity() - quantity);
+            repository.save(product);
     }
 }
