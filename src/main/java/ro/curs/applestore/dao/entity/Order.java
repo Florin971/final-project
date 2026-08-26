@@ -46,6 +46,6 @@ public class Order {
 
     public void addLine(OrderLine line) {
         lines.add(line);
-
+        line.setOrder(this);
     }
 }
