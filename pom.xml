@@ -15,7 +15,7 @@
     <artifactId>apple-store</artifactId>
     <version>0.0.1-SNAPSHOT</version>
     <name>apple-store</name>
-    <description>Magazin online produse Apple - proiect curs Spring Boot</description>
+    <description>Apple products online store - Spring Boot course project</description>
 
     <properties>
         <java.version>17</java.version>
@@ -57,6 +57,15 @@
             <plugin>
                 <groupId>org.springframework.boot</groupId>
                 <artifactId>spring-boot-maven-plugin</artifactId>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <configuration>
+                    <source>21</source>
+                    <target>21</target>
+                    <compilerArgs>--enable-preview</compilerArgs>
+                </configuration>
             </plugin>
         </plugins>
     </build>

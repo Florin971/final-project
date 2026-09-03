@@ -14,7 +14,7 @@ public interface ProductRepository extends JpaRepository<Product, Long> {
 
     List<Product> findByCategoryId(Long categoryId);
 
-    List<Product> findByQuantityGreaterThan(Integer minim);
+    List<Product> findByQuantityGreaterThan(Integer minQuantity);
 
     @Query("""
            select p from Product p

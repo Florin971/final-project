@@ -36,8 +36,8 @@ public class DataSeeder{
         Category accessory = category.save(new Category("Accessory","Covers, Phone chargers"));
 
 
-        products.save(new Product("iPhone 17 5G 256GB Negru",
-                "Screen Super Retina XDR 6.1 inch, cip A19",
+        products.save(new Product("iPhone 17 5G 256GB black",
+                "6.1-inch Super Retina XDR display, A19 chip",
                 new BigDecimal("4999.99"),15, iphone));
 
         products.save(new Product("iPhone 17 Pro 5G 256GB Deep Blue",
@@ -49,7 +49,7 @@ public class DataSeeder{
                 new BigDecimal("7599.99"),10, iphone));
 
         products.save(new Product("MacBook Air 13 inch M5 16GB/256GB",
-                "Laptop ultraportable, autonomy 18 hours",
+                "Ultraportable laptop, up to 18 hours battery life",
                 new BigDecimal("5499.99"),10, mac));
 
         products.save(new Product("MacBook Pro 16 inch M5 Pro 32GB/2TB",
@@ -57,11 +57,11 @@ public class DataSeeder{
                 new BigDecimal("23998.00"),5, mac));
 
         products.save(new Product("Mac mini M4 16GB/256GB",
-                "Desktop compact, silent",
+                "Compact, silent desktop",
                 new BigDecimal("3299.00"), 12, mac));
 
         products.save(new Product("iPad Air 11 M3 128GB",
-                "Tablet with support Apple Pencil Pro",
+                "Supports Apple Pencil Pro",
                 new BigDecimal("3499.00"), 9, ipad));
 
         products.save(new Product("iPad Pro 13 M4 256GB",

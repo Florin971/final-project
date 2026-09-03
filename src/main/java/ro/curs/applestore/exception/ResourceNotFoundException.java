@@ -5,6 +5,6 @@ public class ResourceNotFoundException extends RuntimeException {
         super(message);
     }
     public ResourceNotFoundException(String resource, long id) {
-        super(resource + "with id-ul: " + id + " was not found.");
+        super(resource + "with id: " + id + " was not found.");
     }
 }
