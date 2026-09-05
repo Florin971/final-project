@@ -76,9 +76,13 @@
                        th:href="@{/admin/products/{id}/edit(id=${product.id})}">
                         <i class="bi bi-pencil"></i>
                     </a>
-                    <a class="icon-btn danger" title="Delete" href="#">
-                        <i class="bi bi-trash"></i>
-                    </a>
+                    <form class="d-inline" method="post"
+                          th:action="@{/admin/products/{id}/delete(id=${product.id})}"
+                          th:onsubmit="'return confirm(\'Delete this product?\');'">
+                        <button type="submit" class="icon-btn danger" title="Delete">
+                            <i class="bi bi-trash"></i>
+                        </button>
+                    </form>
                 </td>
             </tr>
 

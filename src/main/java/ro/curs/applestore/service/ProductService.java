@@ -21,6 +21,7 @@ public class ProductService {
         this.repository = repository;
         this.categoryService = categoryService;
     }
+
     public List<Product> findAll() {
         return repository.findAll();
     }
@@ -29,16 +30,19 @@ public class ProductService {
         return repository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Product ", id));
     }
-    public List<Product> search(String fragment){
-        if(fragment == null || fragment.isBlank()){
+
+    public List<Product> search(String fragment) {
+        if (fragment == null || fragment.isBlank()) {
             return findAll();
         }
         return repository.findByNameContainingIgnoreCase(fragment.trim());
     }
-    public List<Product> findQuantity(){
+
+    public List<Product> findQuantity() {
         return repository.findByQuantityGreaterThan(0);
     }
-    public List<Product> searchInCategoryUnderPrice(String category, BigDecimal maxPrice){
+
+    public List<Product> searchInCategoryUnderPrice(String category, BigDecimal maxPrice) {
         return repository.searchInCategoryUnderPrice(category, maxPrice);
     }
 
@@ -46,33 +50,32 @@ public class ProductService {
     public Product save(Product product) {
         return repository.save(product);
     }
+
     @Transactional
-    public Product update(Long id, Product data) {
-        Product existing = findById(id);
-        existing.setName(data.getName());
-        existing.setCategory(data.getCategory());
-        existing.setDescription(data.getDescription());
-        existing.setPrice(data.getPrice());
-        existing.setQuantity(data.getQuantity());
-        existing.setImageUrl(data.getImageUrl());
-        return repository.save(existing);
+    public Product update(Long id, ProductForm form) {
+        Product product = findById(id);
+        applyForm(product, form);
+        return repository.save(product);
     }
+
     @Transactional
     public void delete(Long id) {
         repository.delete(findById(id));
     }
+
     @Transactional
     public void loweringStock(Long productId, int quantity) {
-            if(quantity <= 0){
-                throw new IllegalArgumentException("Quantity must be greater than 0");
-            }
-            Product product = findById(productId);
-        if(product.getQuantity() < quantity){
+        if (quantity <= 0) {
+            throw new IllegalArgumentException("Quantity must be greater than 0");
+        }
+        Product product = findById(productId);
+        if (product.getQuantity() < quantity) {
             throw new InsufficientStockException(product.getName(), quantity, product.getQuantity());
         }
         product.setQuantity(product.getQuantity() - quantity);
-            repository.save(product);
+        repository.save(product);
     }
+
     @Transactional
     public Product create(ProductForm form) {
         Product product = new Product();

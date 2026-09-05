@@ -196,7 +196,8 @@ body {
     transition: all .15s ease;
 }
 .icon-btn:hover        { color: #fff; background: var(--accent); border-color: var(--accent); }
-.icon-btn.danger:hover { color: #fff; background: #8e2436;       border-color: #8e2436; }
+.icon-btn.danger        { color: #e8798a; border-color: #6b3138; }
+.icon-btn.danger:hover  { color: #fff; background: #d83b4d; border-color: #d83b4d; }
 /* ================= admin forms ================= */
 
 .back-link { color: var(--muted); text-decoration: none; font-size: .85rem; }
@@ -260,3 +261,5 @@ body {
     padding: .7rem 1rem;
     font-size: .88rem;
 }
+
+button.icon-btn { background: transparent; cursor: pointer; padding: 0; }

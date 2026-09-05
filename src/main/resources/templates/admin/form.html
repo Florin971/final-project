@@ -28,11 +28,16 @@
         <a class="back-link" th:href="@{/admin/products}">
             <i class="bi bi-arrow-left"></i> Back to list
         </a>
-        <h1 class="admin-title mt-2">New product</h1>
+        <h1 class="admin-title mt-2"
+            th:text="${productId} == null ? 'New product' : 'Edit product'">New product</h1>
     </div>
 
     <div class="form-panel">
-        <form th:action="@{/admin/products}" th:object="${productForm}" method="post" novalidate>
+        <form method="post" novalidate
+              th:object="${productForm}"
+              th:action="${productId} == null
+                         ? @{/admin/products}
+                         : @{/admin/products/{id}(id=${productId})}">
 
             <div class="mb-3">
                 <label for="name">Name</label>
@@ -84,7 +89,8 @@
 
             <div class="d-flex gap-2">
                 <button type="submit" class="btn-ink">
-                    <i class="bi bi-check-lg"></i> Save
+                    <i class="bi bi-check-lg"></i>
+                    <span th:text="${productId} == null ? 'Save' : 'Update'">Save</span>
                 </button>
                 <a class="btn-ghost" th:href="@{/admin/products}">Cancel</a>
             </div>

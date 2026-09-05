@@ -36,7 +36,7 @@ public class DataSeeder{
         Category accessory = category.save(new Category("Accessory","Covers, Phone chargers"));
 
 
-        products.save(new Product("iPhone 17 5G 256GB black",
+        products.save(new Product("iPhone 17 5G 256GB Black",
                 "6.1-inch Super Retina XDR display, A19 chip",
                 new BigDecimal("4999.99"),15, iphone));
 

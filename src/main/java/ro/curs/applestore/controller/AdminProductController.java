@@ -4,10 +4,7 @@ import jakarta.validation.Valid;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.ModelAttribute;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import ro.curs.applestore.dto.ProductForm;
 import ro.curs.applestore.service.CategoryService;
@@ -50,6 +47,34 @@ public class AdminProductController {
         }
         productService.create(form);
         flash.addFlashAttribute("message", "Product added successfully");
+        return "redirect:/admin/products";
+    }
+    @GetMapping("/{id}/edit")
+    public String editForm(@PathVariable Long id, Model model) {
+        model.addAttribute("productForm", ProductForm.from(productService.findById(id)));
+        model.addAttribute("categories", categoryService.findAll());
+        model.addAttribute("productId", id);
+        return "admin/form";
+    }
+    @PostMapping("/{id}")
+    public String update(@PathVariable Long id,
+                         @Valid @ModelAttribute("productForm") ProductForm form,
+                         BindingResult errors,
+                         Model model,
+                         RedirectAttributes flash) {
+        if (errors.hasErrors()) {
+            model.addAttribute("categories", categoryService.findAll());
+            model.addAttribute("productId", id);
+            return "admin/form";
+        }
+        productService.update(id, form);
+        flash.addFlashAttribute("message", "Product updated successfully.");
+        return "redirect:/admin/products";
+    }
+    @PostMapping("/{id}/delete")
+    public String delete(@PathVariable Long id, RedirectAttributes flash) {
+        productService.delete(id);
+        flash.addFlashAttribute("message", "Product deleted.");
         return "redirect:/admin/products";
     }
 
