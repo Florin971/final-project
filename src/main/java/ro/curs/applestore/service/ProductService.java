@@ -1,5 +1,6 @@
 package ro.curs.applestore.service;
 
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import ro.curs.applestore.dao.ProductRepository;
@@ -9,6 +10,7 @@ import ro.curs.applestore.exception.InsufficientStockException;
 import ro.curs.applestore.exception.ResourceNotFoundException;
 
 import java.math.BigDecimal;
+import java.security.Key;
 import java.util.List;
 
 @Service
@@ -31,11 +33,33 @@ public class ProductService {
                 .orElseThrow(() -> new ResourceNotFoundException("Product ", id));
     }
 
-    public List<Product> search(String fragment) {
-        if (fragment == null || fragment.isBlank()) {
-            return findAll();
+    public List <Product> find(String q, Long categoryId, String sortKey) {
+        Sort sort = toSort(sortKey);
+        boolean hasText = q != null && !q.isEmpty();
+        boolean hasCategory = categoryId != null;
+
+        if (hasText && hasCategory) {
+            return repository.findByCategoryIdAndNameContainingIgnoreCase(categoryId, q, sort);
         }
-        return repository.findByNameContainingIgnoreCase(fragment.trim());
+        if (hasCategory) {
+            return repository.findByCategoryId(categoryId, sort);
+        }
+        if (hasText) {
+            return repository.findByNameContainingIgnoreCase(q.trim(), sort);
+        }
+        return repository.findAll(sort);
+    }
+    private Sort toSort(String key) {
+        if("price_asc".equals(key)) {
+            return Sort.by("price").ascending();
+        }
+        if("price_desc".equals(key)) {
+            return Sort.by("price").descending();
+        }
+        if("newest".equals(key)) {
+            return Sort.by("id").ascending();
+        }
+        return Sort.by("name").ascending();
     }
 
     public List<Product> findQuantity() {

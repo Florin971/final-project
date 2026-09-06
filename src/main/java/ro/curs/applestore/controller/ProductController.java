@@ -20,11 +20,18 @@ public class ProductController {
     public String home() {
         return "redirect:/products";
     }
+
     @GetMapping("/products")
-    public String list(@RequestParam(required = false) String q, Model model) {
-        model.addAttribute("products", productService.search(q));
+    public String list(@RequestParam(required = false) String q,
+                       @RequestParam(required = false) Long categoryId,
+                       @RequestParam(required = false, defaultValue = "name") String sort,
+                       Model model) {
+
+        model.addAttribute("products", productService.find(q, categoryId, sort));
         model.addAttribute("categories", categoryService.findAll());
         model.addAttribute("q", q);
+        model.addAttribute("categoryId", categoryId);
+        model.addAttribute("sort", sort);
         return "products/list";
     }
 }

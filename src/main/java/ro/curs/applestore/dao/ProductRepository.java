@@ -1,5 +1,6 @@
 package ro.curs.applestore.dao;
 
+import org.springframework.data.domain.Sort;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
@@ -10,9 +11,13 @@ import java.util.List;
 
 public interface ProductRepository extends JpaRepository<Product, Long> {
 
-    List<Product> findByNameContainingIgnoreCase(String fragment);
+    List<Product> findByNameContainingIgnoreCase(String fragment, Sort sort);
 
-    List<Product> findByCategoryId(Long categoryId);
+    List<Product> findByCategoryId(Long categoryId, Sort sort);
+
+    List<Product> findByCategoryIdAndNameContainingIgnoreCase(Long categoryId,
+                                                              String fragment,
+                                                              Sort sort);
 
     List<Product> findByQuantityGreaterThan(Integer minQuantity);
 
