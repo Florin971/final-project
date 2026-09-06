@@ -3,11 +3,15 @@ package ro.curs.applestore.config;
 
 import jakarta.annotation.PostConstruct;
 
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
+import ro.curs.applestore.dao.UserRepository;
 import ro.curs.applestore.dao.entity.Category;
 import ro.curs.applestore.dao.entity.Product;
 import ro.curs.applestore.dao.CategoryRepository;
 import ro.curs.applestore.dao.ProductRepository;
+import ro.curs.applestore.dao.entity.Role;
+import ro.curs.applestore.dao.entity.User;
 
 import java.math.BigDecimal;
 
@@ -16,16 +20,31 @@ public class DataSeeder{
 
     private final CategoryRepository category;
     private final ProductRepository products;
+    private final UserRepository users;
+    private final PasswordEncoder passwordEncoder;
 
-    public DataSeeder(CategoryRepository category, ProductRepository products) {
+    public DataSeeder(CategoryRepository category, ProductRepository products, UserRepository users, PasswordEncoder passwordEncoder) {
 
         this.category = category;
         this.products = products;
+        this.users = users;
+        this.passwordEncoder = passwordEncoder;
     }
+
 
 
     @PostConstruct
     public void run(){
+
+        if(users.count() == 0) {
+            users.save(new User("admin@techstore.ro",
+                    passwordEncoder.encode("admin123"),
+                    "Florin Juganaru", Role.ADMIN));
+
+            users.save(new User("user@techstore.ro",
+                    passwordEncoder.encode("user123"),
+                    "Alexandru Dobre", Role.USER));
+        }
 
         if (products.count() > 0) {
             return;

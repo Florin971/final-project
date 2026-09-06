@@ -10,17 +10,7 @@
 </head>
 <body>
 
-<nav class="topbar">
-    <div class="container d-flex justify-content-between align-items-center py-3">
-        <a class="brand fs-5" th:href="@{/products}">
-            <i class="bi bi-bag"></i> TechStore
-        </a>
-        <div class="d-flex gap-3 align-items-center">
-            <a class="text-decoration-none" style="color:var(--muted)" th:href="@{/products}">Catalog</a>
-            <a class="text-decoration-none" style="color:var(--ink)" th:href="@{/admin/products}">Admin</a>
-        </div>
-    </div>
-</nav>
+<nav th:replace="~{fragments/layout :: topbar}"></nav>
 
 <main class="container py-4">
 
