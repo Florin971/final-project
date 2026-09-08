@@ -1,12 +1,12 @@
 :root {
-    --bg:        #1e1033;   /* page background - night violet */
-    --surface:   #2a1847;   /* cards */
-    --surface-2: #372058;   /* hover */
-    --line:      #45296e;   /* borders */
-    --ink:       #f4eeff;   /* primary text, warm white */
-    --muted:     #a695c9;   /* secondary text */
-    --accent:    #ff4696;   /* dragonfruit, for buttons */
-    --gold:      #ffc857;   /* amber accent */
+    --bg:        #1e1033;
+    --surface:   #2a1847;
+    --surface-2: #372058;
+    --line:      #45296e;
+    --ink:       #f4eeff;
+    --muted:     #a695c9;
+    --accent:    #ff4696;
+    --gold:      #ffc857;
 }
 
 body {
