@@ -37,3 +37,4 @@ build/
 
 ### H2 database files ###
 /data/
+Claude outputs/
