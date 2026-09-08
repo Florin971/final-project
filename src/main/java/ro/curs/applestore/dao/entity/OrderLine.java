@@ -4,10 +4,10 @@ import jakarta.persistence.*;
 
 import java.math.BigDecimal;
 
-
 @Entity
-    @Table(name = "order_lines")
-    public class OrderLine {
+@Table(name = "order_lines")
+public class OrderLine {
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
@@ -27,17 +27,32 @@ import java.math.BigDecimal;
     private BigDecimal unitPrice;
 
     public OrderLine() {
-
     }
 
-    public void Orderline(Product product, Integer quantity) {
+    public OrderLine(Product product, Integer quantity) {
         this.product = product;
         this.quantity = quantity;
         this.unitPrice = product.getPrice();
     }
 
-    public BigDecimal getUnitPrice() {
+    public BigDecimal getLineTotal() {
         return unitPrice.multiply(BigDecimal.valueOf(quantity));
+    }
+
+    public Long getId() {
+        return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
+    }
+
+    public Order getOrder() {
+        return order;
+    }
+
+    public void setOrder(Order order) {
+        this.order = order;
     }
 
     public Product getProduct() {
@@ -56,23 +71,11 @@ import java.math.BigDecimal;
         this.quantity = quantity;
     }
 
+    public BigDecimal getUnitPrice() {
+        return unitPrice;
+    }
+
     public void setUnitPrice(BigDecimal unitPrice) {
         this.unitPrice = unitPrice;
-    }
-
-    public Long getId() {
-        return id;
-    }
-
-    public void setId(Long id) {
-        this.id = id;
-    }
-
-    public Order getOrder() {
-        return order;
-    }
-
-    public void setOrder(Order order) {
-        this.order = order;
     }
 }

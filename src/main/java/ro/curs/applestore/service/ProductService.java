@@ -99,6 +99,15 @@ public class ProductService {
         product.setQuantity(product.getQuantity() - quantity);
         repository.save(product);
     }
+    @Transactional
+    public void increaseStock(Long productId, int quantity) {
+        if(quantity <= 0) {
+            throw new IllegalArgumentException("Quantity must be greater than 0");
+        }
+        Product product = findById(productId);
+        product.setQuantity(product.getQuantity() + quantity);
+        repository.save(product);
+    }
 
     @Transactional
     public Product create(ProductForm form) {

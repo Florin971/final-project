@@ -7,6 +7,7 @@ import ro.curs.applestore.dao.UserRepository;
 import ro.curs.applestore.dao.entity.Role;
 import ro.curs.applestore.dao.entity.User;
 import ro.curs.applestore.dto.RegisterForm;
+import ro.curs.applestore.exception.ResourceNotFoundException;
 
 @Service
 @Transactional(readOnly = true)
@@ -29,5 +30,9 @@ public class UserService {
                 form.getFullName(),
                 Role.USER);
         return userRepository.save(user);
+    }
+    public User findByEmail(String email) {
+        return userRepository.findByEmail(email)
+                .orElseThrow(() -> new ResourceNotFoundException("User with email " + email + "was not found"));
     }
 }

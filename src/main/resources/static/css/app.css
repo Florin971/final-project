@@ -381,3 +381,59 @@ button.icon-btn { background: transparent; cursor: pointer; padding: 0; }
     font-weight: 600;
     color: var(--ink);
 }
+
+.status-pill {
+    display: inline-block;
+    padding: .16rem .6rem;
+    border-radius: 20px;
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    color: var(--gold);
+    font-size: .7rem;
+    letter-spacing: .05em;
+}
+
+.order-total-row td {
+    border-top: 1px solid var(--line);
+    font-weight: 600;
+    font-size: 1rem;
+    color: var(--ink);
+    padding-top: .9rem;
+}
+
+.status-pill.status-ok  { color: #7fce93; border-color: rgba(127, 206, 147, .4); }
+.status-pill.status-off { color: #9a8286; border-color: var(--line); }
+
+.btn-approve,
+.btn-reject {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .4rem;
+    min-width: 104px;
+    padding: .4rem .9rem;
+    border-radius: 9px;
+    font-size: .82rem;
+    font-weight: 500;
+    line-height: 1.2;
+    cursor: pointer;
+    transition: background .15s ease, border-color .15s ease, color .15s ease;
+}
+
+.btn-approve {
+    border: 1px solid #35a663;
+    background: #2e9e5b;
+    color: #fff;
+}
+.btn-approve:hover { background: #268650; border-color: #268650; }
+
+.btn-reject {
+    border: 1px solid #7d3540;
+    background: transparent;
+    color: #e8798a;
+}
+.btn-reject:hover {
+    background: #c3364a;
+    border-color: #c3364a;
+    color: #fff;
+}
