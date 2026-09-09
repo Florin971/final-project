@@ -31,7 +31,7 @@
                th:href="@{/login}">Sign in</a>
 
             <span class="topbar-user" sec:authorize="isAuthenticated()"
-                  sec:authentication="name">user@example.com</span>
+                  sec:authentication="principal.fullName">Full Name</span>
 
             <form sec:authorize="isAuthenticated()" th:action="@{/logout}" method="post" class="m-0">
                 <button type="submit" class="btn-ghost btn-sm">Sign out</button>
