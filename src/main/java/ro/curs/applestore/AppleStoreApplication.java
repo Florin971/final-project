@@ -7,6 +7,7 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 public class AppleStoreApplication {
 
     public static void main(String[] args) {
+        System.out.println("Hello and welcome!");
         SpringApplication.run(AppleStoreApplication.class, args);
     }
 

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>TechStore · New product</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <link th:href="@{/css/app.css}" rel="stylesheet">
+</head>
+<body>
+
+<nav th:replace="~{fragments/layout :: topbar}"></nav>
+
+<main class="container py-4">
+
+    <div class="mb-4">
+        <a class="back-link" th:href="@{/admin/products}">
+            <i class="bi bi-arrow-left"></i> Back to list
+        </a>
+        <h1 class="admin-title mt-2"
+            th:text="${productId} == null ? 'New product' : 'Edit product'">New product</h1>
+    </div>
+
+    <div class="form-panel">
+        <form method="post" novalidate
+              th:object="${productForm}"
+              th:action="${productId} == null
+                         ? @{/admin/products}
+                         : @{/admin/products/{id}(id=${productId})}">
+
+            <div class="mb-3">
+                <label for="name">Name</label>
+                <input type="text" id="name" class="form-control"
+                       th:field="*{name}" placeholder="e.g. iPhone 17 Pro 256GB">
+                <div class="field-error" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></div>
+            </div>
+
+            <div class="mb-3">
+                <label for="description">Description</label>
+                <textarea id="description" rows="2" class="form-control"
+                          th:field="*{description}" placeholder="Short description"></textarea>
+                <div class="field-error" th:if="${#fields.hasErrors('description')}" th:errors="*{description}"></div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label for="price">Price (RON)</label>
+                    <input type="text" id="price" class="form-control"
+                           th:field="*{price}" placeholder="5999.00">
+                    <div class="field-error" th:if="${#fields.hasErrors('price')}" th:errors="*{price}"></div>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label for="quantity">Stock</label>
+                    <input type="number" id="quantity" class="form-control"
+                           th:field="*{quantity}" placeholder="10">
+                    <div class="field-error" th:if="${#fields.hasErrors('quantity')}" th:errors="*{quantity}"></div>
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label for="categoryId">Category</label>
+                <select id="categoryId" class="form-select" th:field="*{categoryId}">
+                    <option value="">— choose a category —</option>
+                    <option th:each="c : ${categories}"
+                            th:value="${c.id}"
+                            th:text="${c.name}">Category</option>
+                </select>
+                <div class="field-error" th:if="${#fields.hasErrors('categoryId')}" th:errors="*{categoryId}"></div>
+            </div>
+
+            <div class="mb-4">
+                <label for="imageUrl">Image URL (optional)</label>
+                <input type="text" id="imageUrl" class="form-control"
+                       th:field="*{imageUrl}" placeholder="https://...">
+                <div class="field-error" th:if="${#fields.hasErrors('imageUrl')}" th:errors="*{imageUrl}"></div>
+            </div>
+
+            <div class="d-flex gap-2">
+                <button type="submit" class="btn-ink">
+                    <i class="bi bi-check-lg"></i>
+                    <span th:text="${productId} == null ? 'Save' : 'Update'">Save</span>
+                </button>
+                <a class="btn-ghost" th:href="@{/admin/products}">Cancel</a>
+            </div>
+
+        </form>
+    </div>
+
+</main>
+</body>
+</html>

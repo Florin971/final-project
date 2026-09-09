@@ -1,11 +1,11 @@
-package ro.curs.applestore.entity;
+package ro.curs.applestore.dao.entity;
 
 import jakarta.persistence.*;
 
 
 @Entity
-@Table(name = "categorii")
-public class Categorie {
+@Table(name = "Categories")
+public class Category {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -17,11 +17,11 @@ public class Categorie {
     @Column(length = 200)
     private String description;
 
-    public Categorie() {
+    public Category() {
 
     }
 
-    public Categorie(String name, String description) {
+    public Category(String name, String description) {
         this.name = name;
         this.description = description;
     }
@@ -52,7 +52,7 @@ public class Categorie {
 
     @Override
     public String toString() {
-        return "Categorie{" +
+        return "Category{" +
                 "id=" + id +
                 ", name='" + name + '\'' +
                 ", description='" + description + '\'' +

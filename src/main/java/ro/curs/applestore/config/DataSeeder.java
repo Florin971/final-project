@@ -3,100 +3,135 @@ package ro.curs.applestore.config;
 
 import jakarta.annotation.PostConstruct;
 
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
-import ro.curs.applestore.entity.Categorie;
-import ro.curs.applestore.entity.Produs;
-import ro.curs.applestore.repository.CategorieRepository;
-import ro.curs.applestore.repository.ProdusRepository;
+import ro.curs.applestore.dao.UserRepository;
+import ro.curs.applestore.dao.entity.Category;
+import ro.curs.applestore.dao.entity.Product;
+import ro.curs.applestore.dao.CategoryRepository;
+import ro.curs.applestore.dao.ProductRepository;
+import ro.curs.applestore.dao.entity.Role;
+import ro.curs.applestore.dao.entity.User;
 
 import java.math.BigDecimal;
 
 @Component
 public class DataSeeder{
 
-    private final CategorieRepository categorii;
-    private final ProdusRepository produse;
+    private final CategoryRepository category;
+    private final ProductRepository products;
+    private final UserRepository users;
+    private final PasswordEncoder passwordEncoder;
 
-    public DataSeeder(CategorieRepository categorii, ProdusRepository produse) {
+    public DataSeeder(CategoryRepository category, ProductRepository products, UserRepository users, PasswordEncoder passwordEncoder) {
 
-        this.categorii = categorii;
-        this.produse = produse;
+        this.category = category;
+        this.products = products;
+        this.users = users;
+        this.passwordEncoder = passwordEncoder;
     }
+
 
 
     @PostConstruct
     public void run(){
 
+        if(users.count() == 0) {
+            users.save(new User("admin@techstore.ro",
+                    passwordEncoder.encode("admin123"),
+                    "Florin Juganaru", Role.ADMIN));
 
-        Categorie iphone = categorii.save(new Categorie("iPhone","Telefoane Apple"));
-        Categorie mac = categorii.save(new Categorie("MacBook","Laptopuri"));
-        Categorie ipad = categorii.save(new Categorie("iPad","Tablete Apple"));
-        Categorie watch = categorii.save(new Categorie("Apple Watch","Ceasuri inteligente"));
-        Categorie casti = categorii.save(new Categorie("Audio","AirPods"));
-        Categorie accesorii = categorii.save(new Categorie("Accesorii","Huse, incarcatoare"));
+            users.save(new User("user@techstore.ro",
+                    passwordEncoder.encode("user123"),
+                    "Alexandru Dobre", Role.USER));
+        }
+
+        if (products.count() > 0) {
+            return;
+        }
+
+        Category iphone = category.save(new Category("iPhone","Apple Phones"));
+        Category mac = category.save(new Category("MacBook","Laptops"));
+        Category ipad = category.save(new Category("iPad","Tablet Apple"));
+        Category watch = category.save(new Category("Apple Watch","Smart watches"));
+        Category headphones = category.save(new Category("Audio","AirPods"));
+        Category accessory = category.save(new Category("Accessory","Covers, Phone chargers"));
 
 
-        produse.save(new Produs("iPhone 17 5G 256GB Negru",
-                "Ecran Super Retina XDR 6.1 inch, cip A19",
-                new BigDecimal("4999.99"),15, iphone));
+        add(iphone, "iPhone 17 5G 256GB black",
+                "6.1-inch Super Retina XDR display, A19 chip",
+                "4999.99", 15, "iphone-17.jpg");
 
-        produse.save(new Produs("iPhone 17 Pro 5G 256GB Deep Blue",
-                "Ecran ProMotion 120Hz, sistem foto triplu",
-                new BigDecimal("6699.99"),10, iphone));
+        add(iphone, "iPhone 17 Pro 5G 256GB Deep Blue",
+                "Screen ProMotion 120Hz, system triple photo",
+                "6699.99", 10, "iphone-17-pro.jpg");
 
-        produse.save(new Produs("iPhone 17 Pro Max 5G 256GB Cosmic Orange",
-                "Ecran ProMotion 120Hz, sistem foto triplu",
-                new BigDecimal("7599.99"),10, iphone));
+        add(iphone, "iPhone 17 Pro Max 5G 256GB Cosmic Orange",
+                "Screen ProMotion 120Hz, system triple photo",
+                "7599.99", 10, "iphone-17-pro-max.jpg");
 
-        produse.save(new Produs("MacBook Air 13 inch M5 16GB/256GB",
-                "Laptop ultraportabil, autonomie 18 ore",
-                new BigDecimal("5499.99"),10, mac));
+        add(mac, "MacBook Air 13 inch M5 16GB/256GB",
+                "Ultraportable laptop, up to 18 hours battery life",
+                "5499.99", 10, "macbook-air-13.jpg");
 
-        produse.save(new Produs("MacBook Pro 16 inch M5 Pro 32GB/2TB",
-                "Ecran Liquid Retina XDR, pentru lucru profesional",
-                new BigDecimal("23998.00"),5, mac));
+        add(mac, "MacBook Pro 16 inch M5 Pro 32GB/2TB",
+                "Screen Liquid Retina XDR, for professional work",
+                "23998.00", 5, "macbook-pro-16.jpg");
 
-        produse.save(new Produs("Mac mini M4 16GB/256GB",
-                "Desktop compact, silentios",
-                new BigDecimal("3299.00"), 12, mac));
+        add(mac, "Mac mini M4 16GB/256GB",
+                "Compact, silent desktop",
+                "3299.00", 12, "mac-mini.jpg");
 
-        produse.save(new Produs("iPad Air 11 M3 128GB",
-                "Tableta cu suport Apple Pencil Pro",
-                new BigDecimal("3499.00"), 9, ipad));
+        add(ipad, "iPad Air 11 M3 128GB",
+                "Supports Apple Pencil Pro",
+                "3499.00", 9, "ipad-air-11.jpg");
 
-        produse.save(new Produs("iPad Pro 13 M4 256GB",
-                "Ecran Ultra Retina XDR, foarte subtire",
-                new BigDecimal("7299.00"), 3, ipad));
+        add(ipad, "iPad Pro 13 M4 256GB",
+                "Screen Ultra Retina XDR, very thin",
+                "7299.00", 3, "ipad-pro-13.jpg");
 
-        produse.save(new Produs("Apple Watch Series 10 46mm GPS",
-                "Ecran mai mare, incarcare rapida",
-                new BigDecimal("2299.00"), 20, watch));
+        add(watch, "Apple Watch Series 10 46mm GPS",
+                "Bigger screen, quick charge",
+                "2299.00", 20, "watch-series-10.jpg");
 
-        produse.save(new Produs("Apple Watch Ultra 2 49mm",
-                "Titan, rezistent, pentru sporturi extreme",
-                new BigDecimal("4399.00"), 5, watch));
+        add(watch, "Apple Watch Ultra 2 49mm",
+                "Titan, resistant, for extreme sports",
+                "4399.00", 5, "watch-ultra-2.jpg");
 
-        produse.save(new Produs("AirPods Pro 3",
-                "Anulare activa a zgomotului, audio spatial",
-                new BigDecimal("1299.00"), 30, casti));
+        add(headphones, "AirPods Pro 3",
+                "Noise cancellation, spatial audio",
+                "1299.00", 30, "airpods-pro-3.jpg");
 
-        produse.save(new Produs("AirPods Max",
-                "Casti over-ear cu sunet de inalta fidelitate",
-                new BigDecimal("2799.00"), 6, casti));
+        add(headphones, "AirPods Max",
+                "Headphones over-ear with high quality sound",
+                "2799.00", 6, "airpods-max.jpg");
 
-        produse.save(new Produs("Magic Keyboard pentru iPad Pro 13",
-                "Tastatura cu trackpad si port USB-C",
-                new BigDecimal("1799.00"), 11, accesorii));
+        add(accessory, "Magic Keyboard for iPad Pro 13",
+                "Keyboard with trackpad and port USB-C",
+                "1799.00", 11, "magic-keyboard.jpg");
 
-        produse.save(new Produs("Incarcator MagSafe 15W",
-                "Incarcare wireless magnetica",
-                new BigDecimal("249.00"), 40, accesorii));
+        add(accessory, "Charger MagSafe 15W",
+                "Charging wireless magnetic",
+                "249.00", 40, "magsafe-charger.jpg");
 
-        produse.save(new Produs("Incarcator retea Apple 20W",
-                "Incarcare rapida",
-                new BigDecimal("119.98"),50,accesorii));
+        add(accessory, "Charger Apple 20W",
+                "Quick charging",
+                "119.98", 50, "charger-20w.jpg");
 
-        System.out.println("Baza de date produse: " +
-                "\nCategorii: " + categorii.count() + "\nProduse: " + produse.count());
+        System.out.println("Product database: " +
+                "\nCategory: " + category.count() + "\nProduct: " + products.count());
+    }
+
+
+    private void add(Category category, String name, String description,
+                     String price, int quantity, String image) {
+
+        Product product = new Product(name, description,
+                new BigDecimal(price), quantity, category);
+
+
+        product.setImageUrl("/images/" + image);
+
+        products.save(product);
     }
 }
