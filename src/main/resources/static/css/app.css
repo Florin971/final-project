@@ -437,3 +437,31 @@ button.icon-btn { background: transparent; cursor: pointer; padding: 0; }
     border-color: #d94f3d;
     color: #fff;
 }
+
+/* ---------- error pages ---------- */
+.error-wrap {
+    max-width: 520px;
+    margin: 3.5rem auto 0;
+    text-align: center;
+}
+.error-code {
+    display: block;
+    font-size: 4.2rem;
+    font-weight: 600;
+    letter-spacing: -.04em;
+    line-height: 1;
+    color: var(--accent);
+}
+.error-title {
+    font-size: 1.5rem;
+    font-weight: 600;
+    letter-spacing: -.02em;
+    color: var(--ink);
+    margin: 1rem 0 .6rem;
+}
+.error-text {
+    font-size: .92rem;
+    color: var(--muted);
+    line-height: 1.55;
+    margin-bottom: 1.8rem;
+}
